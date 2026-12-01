@@ -277,6 +277,9 @@
 
 <!-- ==========================================================
      DECEMBER - one card per date. To change a date, edit its <li>.
+     Each card disappears on its own once its day is over:
+     data-ends="YYYY-MM-DD" is the day AFTER the event (midnight,
+     Woodstock time). Remove data-ends to keep a card up for good.
      ========================================================== -->
 <section class="sec shell" id="december">
   <div class="sec-head sec-head--wide reveal">
@@ -285,7 +288,7 @@
   </div>
 
   <ol class="xmas-list">
-    <li class="xmas-day reveal">
+    <li class="xmas-day reveal" data-ends="2026-12-07">
       <div class="xmas-date"><small>Dec</small><b>6</b></div>
       <div class="xmas-body">
         <span class="xmas-dow">Sunday</span>
@@ -293,7 +296,7 @@
         <p>A special candlelight experience featuring our 5 for 5 speakers as we celebrate the hope, peace, joy and love of the Christmas season!</p>
       </div>
     </li>
-    <li class="xmas-day reveal">
+    <li class="xmas-day reveal" data-ends="2026-12-14">
       <div class="xmas-date"><small>Dec</small><b>13</b></div>
       <div class="xmas-body">
         <span class="xmas-dow">Sunday</span>
@@ -301,7 +304,7 @@
         <p><strong>FREE</strong> family photos with Santa and LINDOR chocolates for everyone!</p>
       </div>
     </li>
-    <li class="xmas-day reveal">
+    <li class="xmas-day reveal" data-ends="2026-12-21">
       <div class="xmas-date"><small>Dec</small><b>20</b></div>
       <div class="xmas-body">
         <span class="xmas-dow">Sunday</span>
@@ -309,7 +312,7 @@
         <p>Pull out your ugliest Christmas sweater and come ready to compete in our ugly Christmas sweater competition!</p>
       </div>
     </li>
-    <li class="xmas-day xmas-day--eve reveal">
+    <li class="xmas-day xmas-day--eve reveal" data-ends="2026-12-25">
       <div class="xmas-date"><small>Dec</small><b>23&ndash;24</b></div>
       <div class="xmas-body">
         <span class="xmas-dow">Christmas Eve</span>
@@ -322,7 +325,7 @@
         <a class="pill xmas-rsvp" href="https://wearemovement.churchcenter.com/registrations/events/4054213">RSVP for Christmas Eve</a>
       </div>
     </li>
-    <li class="xmas-day xmas-day--online reveal">
+    <li class="xmas-day xmas-day--online reveal" data-ends="2026-12-28">
       <div class="xmas-date"><small>Dec</small><b>27</b></div>
       <div class="xmas-body">
         <span class="xmas-dow">Sunday</span>
@@ -332,6 +335,7 @@
       </div>
     </li>
   </ol>
+  <script>(function(){var now=Date.now();document.querySelectorAll("#december [data-ends]").forEach(function(li){var t=Date.parse(li.getAttribute("data-ends")+"T00:00:00-05:00");if(t&&now>=t)li.remove()})})();</script>
 </section>
 
 
