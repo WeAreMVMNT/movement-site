@@ -34,7 +34,7 @@
 
 <!-- Styles -->
 <!-- bump every ?v= number (css and js, all pages) after changing them so browsers fetch the new versions -->
-<link rel="stylesheet" href="css/style.css?v=37">
+<link rel="stylesheet" href="css/style.css?v=38">
 <!-- Structured data for search engines -->
 <script type="application/ld+json">
 {
@@ -54,6 +54,22 @@
    "item": "https://www.wearemovement.ca/youth.html"
   }
  ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Event",
+ "name": "IGNITE 2027 Youth Retreat",
+ "description": "An overnight weekend retreat for students in Grades 7-12: worship, prayer, biblical teaching, activities and meals. Theme: Holy Spirit.",
+ "startDate": "2027-02-05T18:30:00-05:00",
+ "endDate": "2027-02-06T19:00:00-05:00",
+ "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+ "eventStatus": "https://schema.org/EventScheduled",
+ "image": "https://www.wearemovement.ca/img/ignite-share.jpg",
+ "location": {"@type": "Place", "name": "Movement Church", "address": {"@type": "PostalAddress", "streetAddress": "65 Lansdowne Ave", "addressLocality": "Woodstock", "addressRegion": "ON", "postalCode": "N4T 1S8", "addressCountry": "CA"}},
+ "organizer": {"@type": "Organization", "name": "Movement Church", "url": "https://www.wearemovement.ca/"},
+ "offers": {"@type": "Offer", "url": "https://wearemovement.churchcenter.com/registrations/signups/3740899", "price": "55", "priceCurrency": "CAD", "availability": "https://schema.org/InStock", "validFrom": "2026-12-01T00:00:00-05:00"}
 }
 </script>
 </head>
@@ -165,6 +181,73 @@
     <span class="y-badge-mid">WED</span>
   </div>
 </header>
+
+
+<!-- ==========================================================
+     IGNITE 2027 - youth retreat. Comes down by itself after the
+     event (data-ends). The popup for it is in js/promo.js.
+     Price switches from $55 to $65 on Jan 1 (data-price-up).
+     ========================================================== -->
+<section class="y-sec y-ignite-wrap shell" id="ignite" data-ends="2027-02-06T19:00:00-05:00">
+  <div class="y-ignite reveal">
+    <div class="y-ignite-txt">
+      <img class="y-ignite-logo" src="img/ignite-logo.webp" alt="IGNITE" width="640" height="640">
+      <span class="y-ignite-kick">Youth retreat &middot; Grades 7&ndash;12</span>
+      <h2>February 5&ndash;6, 2027</h2>
+      <ul class="y-ignite-facts">
+        <li><b>Overnight</b> at Movement Church</li>
+        <li><b>Theme:</b> Holy Spirit</li>
+        <li><b data-price-up="2027-01-01T00:00:00-05:00" data-later="$65">$55</b> <span data-price-up="2027-01-01T00:00:00-05:00" data-later="per student, includes meals">per student until Jan 1 ($65 after), includes meals</span></li>
+      </ul>
+      <p>A weekend for students to have fun with friends, build community and encounter Jesus through worship, prayer and biblical teaching.</p>
+      <div class="countdown y-ignite-countdown" data-countdown="2027-02-05T18:30:00-05:00" data-live-until="2027-02-06T19:00:00-05:00" data-live="IGNITE is happening now!" data-done="Thanks for an amazing weekend!" role="timer" aria-label="Time until IGNITE">
+        <span><b data-cd="d">0</b><small>days</small></span>
+        <span><b data-cd="h">00</b><small>hrs</small></span>
+        <span><b data-cd="m">00</b><small>mins</small></span>
+        <span><b data-cd="s">00</b><small>secs</small></span>
+      </div>
+      <div class="y-cta">
+        <a class="y-btn y-ignite-btn" href="https://wearemovement.churchcenter.com/registrations/signups/3740899">Register for IGNITE</a>
+      </div>
+      <details class="y-ignite-sched">
+        <summary>Weekend schedule</summary>
+        <div class="y-ignite-days">
+          <div>
+            <h3>Friday</h3>
+            <ul>
+              <li><b>6:30pm</b> Check-in / drop-off</li>
+              <li><b>7:00pm</b> Pre-party</li>
+              <li><b>7:30pm</b> Session I</li>
+              <li><b>10:00pm</b> Late-night movie or sleeping quarters</li>
+              <li><b>12:00am</b> Lights out</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Saturday</h3>
+            <ul>
+              <li><b>8:00am</b> Wake-up call</li>
+              <li><b>9:00am</b> Breakfast</li>
+              <li><b>10:00am</b> Session II</li>
+              <li><b>12:00pm</b> Lunch</li>
+              <li><b>1:00pm</b> Breakout sessions</li>
+              <li><b>2:30pm</b> Activity time</li>
+              <li><b>4:00pm</b> Session III</li>
+              <li><b>5:45pm</b> Dinner</li>
+              <li><b>7:00pm</b> Parent pick-up</li>
+            </ul>
+          </div>
+        </div>
+        <p class="y-ignite-note">Schedule subject to change. Not sleeping over? Pick-up at 10pm Friday and drop-off at 9am Saturday works too. Questions: <a href="mailto:isaiah@wearemovement.ca">isaiah@wearemovement.ca</a></p>
+      </details>
+    </div>
+    <div class="y-ignite-media">
+      <video class="y-ignite-video" controls playsinline preload="none" poster="media/ignite-2027.jpg?v=2" width="1280" height="534" aria-label="IGNITE promo video">
+        <source src="media/ignite-2027.mp4?v=2" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+<script>(function(){var now=Date.now(),s=document.getElementById("ignite");if(s&&now>=Date.parse(s.getAttribute("data-ends"))){s.remove();return}document.querySelectorAll("[data-price-up]").forEach(function(el){if(now>=Date.parse(el.getAttribute("data-price-up")))el.textContent=el.getAttribute("data-later")})})();</script>
 
 
 <!-- ==========================================================
@@ -403,7 +486,7 @@
 <script src="js/toast.js?v=13"></script>
 <script src="js/consent.js?v=13"></script>
 <script src="js/countdown.js?v=1"></script>
-<script src="js/promo.js?v=2"></script>
+<script src="js/promo.js?v=3"></script>
 <script src="js/nav.js?v=16"></script>
 <script src="js/intro.js?v=14"></script>
 <!-- give.js runs the Copy button; youth.js runs the video, countdown, tilt cards and FAQ search -->

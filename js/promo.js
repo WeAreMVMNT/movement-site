@@ -4,14 +4,20 @@
    - From Monday, Nov 30: Christmas popup, until Dec 27.
      The Revival Night nav link is removed on Monday too
      (and revival.html sends visitors to christmas.html).
+   - IGNITE (youth retreat): only on the youth page, until the
+     retreat ends Feb 6, 2027. On the youth page it shows instead
+     of the Christmas popup.
    Each popup shows once per visit and not on its own page.
-   Test: add ?promo=revival or ?promo=christmas to any address.
+   Test: add ?promo=revival, ?promo=christmas or ?promo=ignite.
    ============================================================ */
 (function () {
   "use strict";
 
   var REVIVAL_OVER = Date.parse("2026-11-30T00:00:00-05:00");
   var CHRISTMAS_OVER = Date.parse("2026-12-28T00:00:00-05:00");
+  var IGNITE_OVER = Date.parse("2027-02-06T19:00:00-05:00");
+  var EARLY_BIRD_OVER = Date.parse("2027-01-01T00:00:00-05:00");
+  var onYouth = /\/youth(\.html)?$/.test(location.pathname);
   var now = Date.now();
 
   // Monday onwards: take the Revival Night link out of the nav
@@ -46,18 +52,32 @@
         '<p class="promo-when"><b>Dec 23</b> 7pm <span aria-hidden="true">&#10022;</span> <b>Dec 24</b> 1pm &middot; 3pm &middot; 5pm</p>' +
         '<div class="countdown promo-countdown" data-countdown="2026-12-23T19:00:00-05:00" data-live-until="2026-12-24T19:00:00-05:00" data-live="Christmas Eve Experiences are happening now!" data-done="Merry Christmas!" role="timer" aria-label="Time until the first Christmas Eve Experience">' + countdown + "</div>" +
         "<p>Invite your family, friends and neighbours for an unforgettable Christmas Eve Experience!</p>"
+    },
+    ignite: {
+      page: "youth.html",
+      cls: "promo-pop--ignite",
+      go: { href: "https://wearemovement.churchcenter.com/registrations/signups/3740899", label: "Register for IGNITE" },
+      more: "#ignite",
+      html:
+        '<img class="promo-art" src="img/ignite-promo.webp" alt="IGNITE youth retreat" width="1200" height="675">' +
+        '<h2 class="promo-title" id="promoTitle">IGNITE 2027</h2>' +
+        '<p class="promo-when"><b>Feb 5&ndash;6</b> &middot; Overnight &middot; Grades 7&ndash;12</p>' +
+        '<div class="countdown promo-countdown" data-countdown="2027-02-05T18:30:00-05:00" data-live-until="2027-02-06T19:00:00-05:00" data-live="IGNITE is happening now!" data-done="Thanks for an amazing weekend!" role="timer" aria-label="Time until IGNITE">' + countdown + "</div>" +
+        "<p>A weekend retreat to have fun with friends and encounter Jesus. " +
+        (now < EARLY_BIRD_OVER ? "<b>$55</b> until Jan 1 ($65 after)." : "<b>$65</b> per student.") + "</p>"
     }
   };
 
   // which popup?
   var forced = (location.search.match(/[?&]promo=(\w+)/) || [])[1];
   var key = forced && PROMOS[forced] ? forced
+          : onYouth && now < IGNITE_OVER ? "ignite"
           : now < REVIVAL_OVER ? "revival"
           : now < CHRISTMAS_OVER ? "christmas" : null;
   if (!key) return;
   var promo = PROMOS[key];
   if (!forced) {
-    if (location.pathname.indexOf(promo.page) !== -1) return;
+    if (!promo.more && location.pathname.indexOf(promo.page) !== -1) return;
     try { if (sessionStorage.getItem("mvPromo-" + key)) return; } catch (e) {}
   }
 
@@ -73,7 +93,7 @@
         '<div class="promo-btns">' +
           (promo.go
             ? '<a class="pill promo-go" href="' + promo.go.href + '">' + promo.go.label + '</a>' +
-              '<a class="pill pill--ghost promo-later promo-more" href="' + promo.page + '">Learn more</a>'
+              '<a class="pill pill--ghost promo-later promo-more" href="' + (promo.more || promo.page) + '">Learn more</a>'
             : '<a class="pill promo-go" href="' + promo.page + '">Learn more</a>' +
               '<button type="button" class="pill pill--ghost promo-later">Maybe later</button>') +
         "</div>" +
@@ -102,6 +122,8 @@
     pop.querySelector(".promo-x").addEventListener("click", close);
     var later = pop.querySelector("button.promo-later");
     if (later) later.addEventListener("click", close);
+    var more = pop.querySelector('a.promo-more[href^="#"]');
+    if (more) more.addEventListener("click", close);
     pop.addEventListener("click", function (e) { if (e.target === pop) close(); });
   }
 
