@@ -589,7 +589,14 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 @media (max-width:860px){.pastors{grid-template-columns:1fr}.pastors-img{max-width:440px}}
 
 /* -- support staff: 3 x 3 grid -- */
-.staff{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,28px);max-width:980px}
+.staff{--gap:clamp(14px,2.4vw,28px);list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap);max-width:980px}
+.staff > .person{width:calc((100% - 2 * var(--gap)) / 3)}   /* 3 across; a short last row stays centred */
+.interns-head{margin-top:clamp(56px,8vw,96px)}
+.interns{max-width:980px;margin:0 auto}
+.interns img{display:block;width:100%;height:auto;border-radius:18px;background:var(--paper3)}
+.interns figcaption{position:relative;height:2.6em;font-family:var(--disp);font-weight:700;font-size:clamp(13px,1.8vw,19px);letter-spacing:-.02em}
+.interns figcaption span{position:absolute;top:.7em;transform:translateX(-50%);white-space:nowrap}   /* each name centred under its person, left to right */
+.interns figcaption span:nth-child(1){left:16.5%}.interns figcaption span:nth-child(2){left:36.7%}.interns figcaption span:nth-child(3){left:57.3%}.interns figcaption span:nth-child(4){left:81.6%}
 .person-img{overflow:hidden;border-radius:18px;background:var(--paper3);position:relative}
 /* photos in img/staff/ are pre-cropped square, chest up */
 .person-img img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.3,1)}
@@ -599,7 +606,7 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 .person:hover .person-img::after{transform:scaleX(1)}
 .person h3{font-size:19px;margin-top:14px;letter-spacing:-.02em}
 .person p{font-size:14.5px;color:var(--ink3);font-weight:600;margin-top:4px}
-@media (max-width:560px){.staff{gap:12px}.person h3{font-size:15px;margin-top:10px}.person p{font-size:13px}}
+@media (max-width:560px){.staff{--gap:12px}.person h3{font-size:15px;margin-top:10px}.person p{font-size:13px}}
 
 /* (fade-up on scroll now lives in the SCROLLING section at the end of this file) */
 
