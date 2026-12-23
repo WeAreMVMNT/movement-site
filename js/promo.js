@@ -1,20 +1,21 @@
 /* ============================================================
    EVENT PROMOS - the popup and the "Revival Night" nav link.
    - Until Sunday, Nov 29 (midnight): Revival Night popup.
-   - From Monday, Nov 30: Christmas popup, until Dec 27.
-     The Revival Night nav link is removed on Monday too
+   - Christmas popup: taken down Dec 23, 2026, because Christmas
+     Eve registration is full and the services are walk-in only.
+     The times stay on christmas.html.
+   - The Revival Night nav link is removed from Monday, Nov 30
      (and revival.html sends visitors to christmas.html).
    - IGNITE (youth retreat): only on the youth page, until the
      retreat ends Feb 6, 2027. On the youth page it shows instead
      of the Christmas popup.
    Each popup shows once per visit and not on its own page.
-   Test: add ?promo=revival, ?promo=christmas or ?promo=ignite.
+   Test: add ?promo=revival or ?promo=ignite.
    ============================================================ */
 (function () {
   "use strict";
 
   var REVIVAL_OVER = Date.parse("2026-11-30T00:00:00-05:00");
-  var CHRISTMAS_OVER = Date.parse("2026-12-28T00:00:00-05:00");
   var IGNITE_OVER = Date.parse("2027-02-06T19:00:00-05:00");
   var EARLY_BIRD_OVER = Date.parse("2027-01-01T00:00:00-05:00");
   var onYouth = /\/youth(\.html)?$/.test(location.pathname);
@@ -42,17 +43,6 @@
         '<p>Guest speaker <b>Sam Picken</b>, Lead Pastor at C3 Assembly.</p>' +
         '<div class="countdown promo-countdown" data-countdown="2026-11-29T18:00:00-05:00" data-live-until="2026-11-29T21:00:00-05:00" data-live="Happening now. Come on in!" data-done="Thanks for joining us!" role="timer" aria-label="Time until Revival Night">' + countdown + "</div>"
     },
-    christmas: {
-      page: "christmas.html",
-      cls: "promo-pop--christmas",
-      go: { href: "https://wearemovement.churchcenter.com/registrations/events/4054213", label: "RSVP for Christmas Eve" },
-      html:
-        '<img class="promo-art" src="img/xmas-invitation.webp" alt="The Invitation" width="1536" height="768">' +
-        '<h2 class="promo-title" id="promoTitle">Christmas at Movement</h2>' +
-        '<p class="promo-when"><b>Dec 23</b> 7pm <span aria-hidden="true">&#10022;</span> <b>Dec 24</b> 1pm &middot; 3pm &middot; 5pm</p>' +
-        '<div class="countdown promo-countdown" data-countdown="2026-12-23T19:00:00-05:00" data-live-until="2026-12-24T19:00:00-05:00" data-live="Christmas Eve Experiences are happening now!" data-done="Merry Christmas!" role="timer" aria-label="Time until the first Christmas Eve Experience">' + countdown + "</div>" +
-        "<p>Invite your family, friends and neighbours for an unforgettable Christmas Eve Experience!</p>"
-    },
     ignite: {
       page: "youth.html",
       cls: "promo-pop--ignite",
@@ -72,8 +62,7 @@
   var forced = (location.search.match(/[?&]promo=(\w+)/) || [])[1];
   var key = forced && PROMOS[forced] ? forced
           : onYouth && now < IGNITE_OVER ? "ignite"
-          : now < REVIVAL_OVER ? "revival"
-          : now < CHRISTMAS_OVER ? "christmas" : null;
+          : now < REVIVAL_OVER ? "revival" : null;
   if (!key) return;
   var promo = PROMOS[key];
   if (!forced) {
