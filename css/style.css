@@ -1542,6 +1542,9 @@ html.lenis,html.lenis body{height:auto}
    ============================================================ */
 :root{--x-red:#b3141c;--x-deep:#8c1115;--x-cream:#fff4e0;--x-green:#1f7a3a;--x-green-lt:#7fe08f;--x-red-text:#b3141c}
 
+/* From Dec 28, js/notice.js adds .xmas-over to <html> and the link goes away */
+html.xmas-over .nav .nav-links a.nav-xmas{display:none}
+
 /* -- nav link: a red pill with a twinkling green star -- */
 .nav .nav-links a.nav-xmas{
   display:inline-flex;align-items:center;gap:7px;padding:8px 15px 8px 11px;border-radius:999px;
