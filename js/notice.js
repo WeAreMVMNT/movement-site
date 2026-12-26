@@ -8,6 +8,16 @@
    is there from the first paint and nothing jumps.
    Test: add ?notice=on to any page.
    ============================================================ */
+/* CHRISTMAS IS OVER from Monday, Dec 28, 2026 (midnight Eastern):
+   adds class "xmas-over" to <html>, which hides the red Christmas
+   link in the nav (css/style.css, CHRISTMAS). Test: ?xmas=over */
+(function () {
+  try {
+    if (Date.now() >= Date.parse("2026-12-28T00:00:00-05:00") || /[?&]xmas=over\b/.test(location.search))
+      document.documentElement.classList.add("xmas-over");
+  } catch (e) {}
+})();
+
 (function () {
   "use strict";
   var DAY = Date.parse("2026-12-27T00:00:00-05:00");
