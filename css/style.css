@@ -1808,3 +1808,21 @@ html.lenis,html.lenis body{height:auto}
 /* the two event pills sit closer together than the regular links */
 @media (min-width:1081px){.nav .nav-links a.nav-rev{margin-right:-10px}}
 @media (min-width:1081px) and (max-width:1260px){.nav .nav-links a.nav-rev{margin-right:-2px}}
+
+/* == ONLINE-ONLY NOTICE (js/notice.js) - dark bar above the nav; removes itself after Dec 27, 2026 == */
+.notice{background:#12161a;color:#f6f7f5;position:relative;z-index:71}
+.notice-in{max-width:var(--maxw);margin-inline:auto;padding:11px var(--gut);display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;text-align:center}
+.notice-dot{width:9px;height:9px;border-radius:50%;background:#ff5a3c;flex:none;box-shadow:0 0 0 0 rgba(255,90,60,.6);animation:noticePulse 2s ease-out infinite}
+@keyframes noticePulse{0%{box-shadow:0 0 0 0 rgba(255,90,60,.6)}70%,100%{box-shadow:0 0 0 9px rgba(255,90,60,0)}}
+.notice-txt{font-size:14.5px;line-height:1.45;color:#b9c0c5}
+.notice-txt b{color:#f6f7f5;font-weight:700}
+.notice-go{display:inline-flex;align-items:center;gap:6px;flex:none;font-size:13.5px;font-weight:700;padding:7px 16px;border-radius:999px;background:#ff5a3c;color:#fff;transition:background .18s ease,color .18s ease}
+.notice-go:hover{background:#f6f7f5;color:#12161a}
+.notice-go:focus-visible{outline-color:#8fe8e0}
+@media (max-width:640px){
+  .notice-in{gap:8px 12px;padding-block:10px}
+  .notice-dot{display:none}
+  .notice-txt{font-size:13.5px}
+}
+@media (prefers-color-scheme:dark){.notice{background:#20262d}}
+@media (prefers-reduced-motion:reduce){.notice-dot{animation:none}}
